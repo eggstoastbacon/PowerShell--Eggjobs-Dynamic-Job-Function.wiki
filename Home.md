@@ -12,7 +12,7 @@ The variable for a specific running job number is ( `$x` )
 
 **-exp_records** _(invoke a command to retrieve your records) ex: 'get-content c:\temp\list.txt'_
 
-**-Command** _(command to use on your records) ex: '$myjobvar | out-file c:\temp\results_$x.txt -append'_
+**-command** _(command to use on your records) ex: '$myjobvar | out-file c:\temp\results_$x.txt -append'_
 
 **-cache_dir** _specify a directory to save processed data. Useful for bringing back in a variable for further processing._
 
@@ -28,7 +28,7 @@ _resultant output is 6 text files with numbers from 1 to 450 distributed evenly 
 `createEggJob -jobs 15 -exp_records 'get-content c:\temp\list.txt' -command '$myjobvar | out-file c:\temp\results_$x.txt -append'`
 _resultant output of data lines in list.txt are evenly distributed to 15 text files written concurrently._
 
-Command is more than one line? Create a variable with your command as a string in single quotes and pass the variable to command, just make sure to include `$myjobvar` where necessary.
+Command is more than one line? Create a variable with your command as a string in single quotes and pass the variable to command, just make sure to include `$myjobvar` where necessary. Your custom commands can be as long and as complicated as you want.
 
 example:
 
