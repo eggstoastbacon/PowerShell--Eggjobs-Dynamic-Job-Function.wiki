@@ -17,6 +17,7 @@ The variable for a specific running job number is ( `$x` )
 **-cache_dir** _specify a directory to save processed data. Useful for bringing back in a variable for further processing._
 
 **-replace** replace a variable in your custom command with $myjobvar
+
 ex: 
 
 `$mycustomcommand = '`
@@ -32,6 +33,15 @@ ex:
 `'`
 
 `createEggJob -jobs 5 -int_records $listitems -command $mycustomcommand -cache_dir "c:\temp" -replace "listitem"`
+
+**-path** _variable path to your data, useful if you already declared your data path earlier._
+
+Example:
+
+`createEggJob -jobs 5 -exp_records 'get-content $path' -command $mycustomcommand -path $path`
+
+
+
 
 
 **Usage Examples:**
