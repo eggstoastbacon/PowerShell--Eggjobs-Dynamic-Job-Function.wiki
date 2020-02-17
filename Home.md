@@ -16,7 +16,7 @@ The variable for a specific running job number is ( `$x` )
 
 **-cache_dir** _specify a directory to save processed data. Useful for bringing back in a variable for further processing._
 
-**-replace ** replace a variable in your custom command with $myjobvar
+**-replace** replace a variable in your custom command with $myjobvar
 ex: 
 
 `$mycustomcommand = '`
