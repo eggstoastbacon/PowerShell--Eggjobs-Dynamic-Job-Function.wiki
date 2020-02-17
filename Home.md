@@ -88,8 +88,9 @@ example:
 
 `$results = Get-ChildItem $cachedir | where-object {$.name -like "*results*"} | foreach{get-content -path ("$cachedir" + $_.Name)}`
 
-Benchmark on 4 core processor
-script run:
+**Benchmark on 4 core processor**
+
+Benchmarking script:
 
 `$paths = Get-ChildItem -Path C:\ -Recurse -Directory -Force -ErrorAction SilentlyContinue | Select-Object FullName`
 
@@ -106,6 +107,7 @@ script run:
 
 `createEggJob -jobs $j -int_records $paths -command $command -errorlog "c:\temp" -path "c:\temp"`
 
+Benchmarking results:
 
 4 jobs: Time elapsed: 00:03:56.0827179 
 
