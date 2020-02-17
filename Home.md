@@ -88,7 +88,7 @@ example:
 
 `$results = Get-ChildItem $cachedir | where-object {$.name -like "*results*"} | foreach{get-content -path ("$cachedir" + $_.Name)}`
 
-**Benchmark on 4 core processor**
+**Benchmark on 4 core processor Intel i7-2620M @ 2.7GHZ**
 
 Benchmarking script:
 
@@ -109,7 +109,9 @@ Benchmarking script:
 
 Benchmarking results:
 
-3 jobs: Time elapsed: 00:05:03.7085101
+1 job: Time elapsed: 00:12:06.5198139
+
+3 jobs: Time elapsed: 00:05:03.7085101 -7 minutes 3 seconds
 
 4 jobs: Time elapsed: 00:03:56.0827179 -2 minutes 7 seconds
 
