@@ -104,8 +104,11 @@ script run:
     `}| export-csv c:\temp\dir_$x.csv -append }`
 
 
-`createEggJob -jobs 16 -int_records $paths -command $command -errorlog "c:\temp" -path "c:\temp"`
+`createEggJob -jobs $j -int_records $paths -command $command -errorlog "c:\temp" -path "c:\temp"`
+
 
 4 jobs: Time elapsed: 00:03:56.0827179 
+
 8 jobs: Time elapsed: 00:03:19.1374351 : -37 seconds
+
 16 jobs: Time elapsed: 00:02:57.5232323: -22 seconds
