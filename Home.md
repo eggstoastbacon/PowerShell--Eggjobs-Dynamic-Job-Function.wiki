@@ -90,9 +90,18 @@ example:
 
 Benchmark on 4 core processor
 script run:
+
 `$paths = Get-ChildItem -Path C:\ -Recurse -Directory -Force -ErrorAction SilentlyContinue | Select-Object FullName`
 
-    `$command ='`
+
+    $command = '
+    $myitems = Get-ChildItem c:\users\public\$myjobvar -Recurse -Force -ErrorAction SilentlyContinue
+    foreach($it in $myitems){
+    $it | export-csv c:\temp\dir_$x.csv -append 
+    }
+    '
+
+`    $command ='`
     `$measure = (Get-ChildItem c:\users\public\$myjobvar -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum) `
     `$sum = $measure.Sum`
     `$count = $measure.Count `
@@ -101,6 +110,7 @@ script run:
     `FileCount = $measure.Count`
     `SizeMB = ([math]::round(($sum/1MB),2))`
     `}| export-csv c:\temp\dir_$x.csv -append '`
+
 
 `createEggJob -jobs 16 -int_records $paths -command $command -errorlog "c:\temp" -path "c:\temp"`
 
