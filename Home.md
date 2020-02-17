@@ -40,7 +40,7 @@ Example:
 
 `createEggJob -jobs 5 -exp_records 'get-content $path' -command $mycustomcommand -path $path`
 
-
+**-errorlog**_ path to save errors.txt ex:_ `d:\logs`
 
 
 
