@@ -28,6 +28,7 @@ ex:
 `$listitem | out-file $cachedir\results_$x.txt -append`
 
 `'`
+
 `createEggJob -jobs 5 -exp_records 'get-content c:\temp\list.txt' -command $mycustomcommand -cache_dir "c:\temp" -replace "listitem"`
 
 
