@@ -16,6 +16,21 @@ The variable for a specific running job number is ( `$x` )
 
 **-cache_dir** _specify a directory to save processed data. Useful for bringing back in a variable for further processing._
 
+**-replace ** replace a variable in your custom command with $myjobvar
+ex: 
+
+`$mycustomcommand = '`
+
+`$listitem = ([int]$listitem * 5)`
+
+`$listitem = [string]$listitem.replace("9","3")`
+
+`$listitem | out-file $cachedir\results_$x.txt -append`
+
+`'`
+`createEggJob -jobs 5 -exp_records 'get-content c:\temp\list.txt' -command $mycustomcommand -cache_dir "c:\temp" -replace "listitem"`
+
+
 **Usage Examples:**
 
 **int_records:**
