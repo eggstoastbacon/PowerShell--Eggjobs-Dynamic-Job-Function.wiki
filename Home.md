@@ -6,11 +6,11 @@ The variable for a specific running job number is ( `$x` )
 
 **Params:**
 
-**-Jobs **  _(how many jobs to create)_
+**-Jobs**  _(how many jobs to create)_
 
 **-int_records** _(numeric value) ex: (1..100)_
 
-**-exp_records ** _(invoke a command to retrieve your records) ex: 'get-content c:\temp\list.txt'_
+**-exp_records** _(invoke a command to retrieve your records) ex: 'get-content c:\temp\list.txt'_
 
 **-Command** _(command to use on your records) ex: '$myjobvar | out-file c:\temp\results_$x.txt -append'_
 
