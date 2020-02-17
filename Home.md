@@ -1,4 +1,4 @@
-Process jobs concurrently by invoking this function. You specify the amount of jobs, the records to use, and the command to perform on the record. This function automatically balances items based on the amount of jobs specified. To keep track of specific job output use the variable for the job number: $x. Cleans up jobs when it's done. Designed to use a cache directory to carry data in and out of jobs, see example below.
+Process jobs concurrently by invoking this function. You specify the amount of jobs, the records to use, and the command to perform on the record. This function automatically balances items based on the amount of jobs specified. To keep track of specific job output use the variable for the job number: `$x`. Cleans up jobs when it's done. Designed to use a cache directory to carry data in and out of jobs, see example below.
 
 Use (`$myjobvar`) in every command expression, this represents a single item in your record array.
 
