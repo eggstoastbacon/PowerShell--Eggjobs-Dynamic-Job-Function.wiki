@@ -88,3 +88,22 @@ example:
 
 `$results = Get-ChildItem $cachedir | where-object {$.name -like "*results*"} | foreach{get-content -path ("$cachedir" + $_.Name)}`
 
+Benchmark on 4 core processor
+script run:
+`$paths = Get-ChildItem -Path C:\ -Recurse -Directory -Force -ErrorAction SilentlyContinue | Select-Object FullName`
+
+    `$command ='`
+    `$measure = (Get-ChildItem c:\users\public\$myjobvar -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum) `
+    `$sum = $measure.Sum`
+    `$count = $measure.Count `
+    `[pscustomobject]@{`
+    `Name = $Measure.Name`
+    `FileCount = $measure.Count`
+    `SizeMB = ([math]::round(($sum/1MB),2))`
+    `}| export-csv c:\temp\dir_$x.csv -append '`
+
+`createEggJob -jobs 16 -int_records $paths -command $command -errorlog "c:\temp" -path "c:\temp"`
+
+4 jobs: Time elapsed: 00:03:56.0827179 
+8 jobs: Time elapsed: 00:03:19.1374351 : -37 seconds
+16 jobs: Time elapsed: 00:02:57.5232323: -22 seconds
