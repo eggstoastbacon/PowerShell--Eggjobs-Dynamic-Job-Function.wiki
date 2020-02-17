@@ -21,15 +21,17 @@ ex:
 
 `$mycustomcommand = '`
 
+`foreach ($listitem in $listitems){`
+
 `$listitem = ([int]$listitem * 5)`
 
 `$listitem = [string]$listitem.replace("9","3")`
 
-`$listitem | out-file $cachedir\results_$x.txt -append`
+`$listitem | out-file $cachedir\results_$x.txt -append}`
 
 `'`
 
-`createEggJob -jobs 5 -exp_records 'get-content c:\temp\list.txt' -command $mycustomcommand -cache_dir "c:\temp" -replace "listitem"`
+`createEggJob -jobs 5 -int_records $listitems -command $mycustomcommand -cache_dir "c:\temp" -replace "listitem"`
 
 
 **Usage Examples:**
