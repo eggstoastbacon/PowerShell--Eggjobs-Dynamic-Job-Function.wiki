@@ -109,7 +109,9 @@ Benchmarking script:
 
 Benchmarking results:
 
-4 jobs: Time elapsed: 00:03:56.0827179 
+3 jobs: Time elapsed: 00:05:03.7085101
+
+4 jobs: Time elapsed: 00:03:56.0827179 -2 minutes 7 seconds
 
 8 jobs: Time elapsed: 00:03:19.1374351 : -37 seconds
 
