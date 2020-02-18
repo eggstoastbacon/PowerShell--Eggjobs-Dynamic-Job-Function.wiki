@@ -12,7 +12,7 @@ The variable for a specific running job number is ( `$x` )
 
 **-exp_records** _(invoke a command to retrieve your records) ex: 'get-content c:\temp\list.txt'_
 
-**-command** _(command to use on your records) ex: '$_ | out-file c:\temp\results_$x.txt -append'_
+**-scriptblock** _(command to use on your records) ex: '$_ | out-file c:\temp\results_$x.txt -append'_
 
 **-cache_dir** _specify a directory to save processed data. Useful for bringing back in a variable for further processing._
 
