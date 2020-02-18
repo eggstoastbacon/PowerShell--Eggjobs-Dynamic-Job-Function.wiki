@@ -47,16 +47,24 @@ Example:
 Example:
 
 The default for 4 jobs would be
-job1 assigned records 0,1,2,3,4
-job2 assigned records 5,6,7,8,9
-job3 assigned records 10,11,12,13,14
-job4 assigned records 15,16,17,18,19
+
+> job1 assigned records 0,1,2,3,4
+
+> job2 assigned records 5,6,7,8,9
+
+> job3 assigned records 10,11,12,13,14
+
+> job4 assigned records 15,16,17,18,19
 
 If you choose 4 jobs and -skipnth $true
-job1 assigned records 0,3,7,11,15
-job2 assigned records 1,4,8,12,16
-job3 assigned records 2,5,9,13,17
-job4 assigned records 3,6,10,14,18
+
+> job1 assigned records 0,3,7,11,15
+
+> job2 assigned records 1,4,8,12,16
+
+> job3 assigned records 2,5,9,13,17
+
+> job4 assigned records 3,6,10,14,18
 
 
 **Usage Examples:**
