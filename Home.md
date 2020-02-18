@@ -42,11 +42,11 @@ Example:
 
 **-errorlog (string)**_ path to save errors.txt ex:_ `d:\logs`
 
-**-skipnth (bool)**  _divides job records by assigning each in order (can speed up some jobs) _
+**-skipnth (int)**  _divides job records by skipping instead of assigning in order (can speed up some jobs) _
 
 Example:
 
-The default for 4 jobs would be
+The default for `-jobs 4` would be
 
 > job1 assigned records 0,1,2,3,4
 
@@ -56,7 +56,7 @@ The default for 4 jobs would be
 
 > job4 assigned records 15,16,17,18,19
 
-If you choose 4 jobs and -skipnth $true
+If you choose `-jobs 4` and `-skipnth 4`
 
 > job1 assigned records 0,3,7,11,15
 
