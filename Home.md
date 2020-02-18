@@ -94,16 +94,23 @@ Benchmarking script:
 
 `$paths = Get-ChildItem -Path C:\ -Recurse -Directory -Force -ErrorAction SilentlyContinue | Select-Object FullName`
 
+
 `$command = {`
+
 `$measure = (Get-ChildItem c:\users\public\$_ -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum) `
 `$sum = $measure.Sum`
+
 `$count = $measure.Count `
+
 `[pscustomobject]@{`
+
 `Name = $Measure.Name`
+
 `FileCount = $measure.Count`
+
 `SizeMB = ([math]::round(($sum/1MB),2))`
+
 `}| export-csv c:\temp\dir_$x.csv -append }`
-`createEggJob -jobs $j -int_records $paths[0..25000] -scriptblock $command -errorlog "c:\temp" -path "c:\temp"`
 
 
 `createEggJob -jobs $j -int_records $paths[0..25000] -scriptblock $command -errorlog "c:\temp" -path "c:\temp"`
