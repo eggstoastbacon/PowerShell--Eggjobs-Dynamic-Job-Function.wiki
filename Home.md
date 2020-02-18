@@ -105,16 +105,17 @@ Benchmarking script:
     `}| export-csv c:\temp\dir_$x.csv -append }`
 
 
-`createEggJob -jobs $j -int_records $paths -command $command -errorlog "c:\temp" -path "c:\temp"`
+`createEggJob -jobs $j -int_records $paths[0..25000] -command $command -errorlog "c:\temp" -path "c:\temp"`
 
 Benchmarking results:
+_Time elapsed processing 25,000 items_
 
-1 job: Time elapsed: 00:12:06.5198139
+1 job: Time elapsed: 00:06:09.3622023
 
-3 jobs: Time elapsed: 00:05:03.7085101 -7 minutes 3 seconds
+2 jobs: Time elapsed: 00:03:06.4221603
 
-4 jobs: Time elapsed: 00:03:56.0827179 -2 minutes 7 seconds
+4 jobs: Time elapsed: 00:02:06.8947915
 
-8 jobs: Time elapsed: 00:03:19.1374351 : -37 seconds
+8 jobs: Time elapsed: 00:01:56.3173195
 
-16 jobs: Time elapsed: 00:02:57.5232323: -22 seconds
+16 jobs: Time elapsed: 00:01:52.4445865
