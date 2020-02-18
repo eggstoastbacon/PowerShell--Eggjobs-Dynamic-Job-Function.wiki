@@ -1,6 +1,6 @@
 Process jobs concurrently by invoking this function. You specify the amount of jobs, the records to use, and the command to perform on the record. This function automatically balances items based on the amount of jobs specified. To keep track of specific job output use the variable for the job number: `$x`. Cleans up jobs when it's done. Designed to use a cache directory to carry data in and out of jobs, see example below. Stopwatch automatically times and displays duration of your jobs.
 
-Use (`$myjobvar`) in every command expression, this represents a single item in your record array.
+(`$myjobvar` or `$_`)  this represents a single item in your record array.
 
 The variable for a specific running job number is ( `$x` )
 
@@ -12,19 +12,19 @@ The variable for a specific running job number is ( `$x` )
 
 **-exp_records** _(invoke a command to retrieve your records) ex: 'get-content c:\temp\list.txt'_
 
-**-command** _(command to use on your records) ex: '$myjobvar | out-file c:\temp\results_$x.txt -append'_
+**-command** _(command to use on your records) ex: '$_ | out-file c:\temp\results_$x.txt -append'_
 
 **-cache_dir** _specify a directory to save processed data. Useful for bringing back in a variable for further processing._
 
-**-replace** replace a variable in your custom command with $myjobvar
+**-replace** _replace a variable a string in your scriptblock_
 
 ex: 
 
 `$mycustomcommand = '`
 
-`foreach ($listitem in $listitems){`
+`$items = get-childitem -path $path\$_`
 
-`$listitem = ([int]$listitem * 5)`
+`foreach($it in $items){`
 
 `$listitem = [string]$listitem.replace("9","3")`
 
@@ -48,27 +48,27 @@ Example:
 
 **int_records:**
 
-`createEggJob -jobs 6 -int_records (1..450) -command '$myjobvar | out-file c:\temp\results_$x.txt -append'`
+`createEggJob -jobs 6 -int_records (1..450) -command '$_ | out-file c:\temp\results_$x.txt -append'`
 _resultant output is 6 text files with numbers from 1 to 450 distributed evenly between all 6 files written concurrently._
 
 **exp_records:**
 
-`createEggJob -jobs 15 -exp_records 'get-content c:\temp\list.txt' -command '$myjobvar | out-file c:\temp\results_$x.txt -append'`
+`createEggJob -jobs 15 -exp_records 'get-content c:\temp\list.txt' -command '$_ | out-file c:\temp\results_$x.txt -append'`
 _resultant output of data lines in list.txt are evenly distributed to 15 text files written concurrently._
 
-Command is more than one line? Create a variable with your command as a string in single quotes and pass the variable to command, just make sure to include `$myjobvar` where necessary. Your custom commands can be as long and as complicated as you want.
+Command is more than one line? Create a variable with your command as a string in single quotes or parenthesis and pass the variable to command, just make sure to include `$_` where necessary. Your custom commands can be as long and as complicated as you want.
 
 example:
 
-`$mycustomcommand = '`
+`$mycustomcommand = {`
 
-`$myjobvar | $line1`
+`$_ | $line1`
 
-`$myjobvar | $line2`
+`$_ | $line2`
 
-`$myjobvar | $line3`
+`$_ | $line3`
 
-`'`
+}'`
 
 `createEggJob -jobs 4 -exp_records 'get-content c:\temp\list.txt' -command $mycustomcommand`
 
@@ -80,7 +80,7 @@ example:
 
 `$mycommand = '`
 
-`$myjobvar | out-file $cachedir\results_$x.txt -append`
+`$_ | out-file $cachedir\results_$x.txt -append`
 
 `'`
 
