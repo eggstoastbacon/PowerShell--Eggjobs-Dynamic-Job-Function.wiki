@@ -32,13 +32,13 @@ ex:
 
 `'`
 
-`createEggJob -jobs 5 -int_records $listitems -command $mycustomcommand -cache_dir "c:\temp" -replace "listitem"`
+`createEggJob -jobs 5 -int_records $listitems -scriptblock $mycustomcommand -cache_dir "c:\temp" -replace "listitem"`
 
 **-path** _variable path to your data, useful if you already declared your data path earlier._
 
 Example:
 
-`createEggJob -jobs 5 -exp_records 'get-content $path' -command $mycustomcommand -path $path`
+`createEggJob -jobs 5 -exp_records 'get-content $path' -scriptblock $mycustomcommand -path $path`
 
 **-errorlog**_ path to save errors.txt ex:_ `d:\logs`
 
@@ -48,12 +48,12 @@ Example:
 
 **int_records:**
 
-`createEggJob -jobs 6 -int_records (1..450) -command '$_ | out-file c:\temp\results_$x.txt -append'`
+`createEggJob -jobs 6 -int_records (1..450) -scriptblock '$_ | out-file c:\temp\results_$x.txt -append'`
 _resultant output is 6 text files with numbers from 1 to 450 distributed evenly between all 6 files written concurrently._
 
 **exp_records:**
 
-`createEggJob -jobs 15 -exp_records 'get-content c:\temp\list.txt' -command '$_ | out-file c:\temp\results_$x.txt -append'`
+`createEggJob -jobs 15 -exp_records 'get-content c:\temp\list.txt' -scriptblock '$_ | out-file c:\temp\results_$x.txt -append'`
 _resultant output of data lines in list.txt are evenly distributed to 15 text files written concurrently._
 
 Command is more than one line? Create a variable with your command as a string in single quotes or parenthesis and pass the variable to command, just make sure to include `$_` where necessary. Your custom commands can be as long and as complicated as you want.
@@ -70,13 +70,13 @@ example:
 
 }'`
 
-`createEggJob -jobs 4 -exp_records 'get-content c:\temp\list.txt' -command $mycustomcommand`
+`createEggJob -jobs 4 -exp_records 'get-content c:\temp\list.txt' -scriptblock $mycustomcommand`
 
 Use a cache directory to store variable data that's been processed, in the example below I fetch the data of all the jobs and bring it into one variable. I specified the result file and appended the job number variable in my custom command and I can reasonably assume all of the output files will be called results_<job_number>.txt
 
 example:
 
-`createEggJob -jobs 5 -exp_records 'get-content c:\temp\list.txt' -command $mycommand -cache_dir "c:\temp"`
+`createEggJob -jobs 5 -exp_records 'get-content c:\temp\list.txt' -scriptblock $mycommand -cache_dir "c:\temp"`
 
 `$mycommand = '`
 
@@ -105,7 +105,7 @@ Benchmarking script:
     `}| export-csv c:\temp\dir_$x.csv -append }`
 
 
-`createEggJob -jobs $j -int_records $paths[0..25000] -command $command -errorlog "c:\temp" -path "c:\temp"`
+`createEggJob -jobs $j -int_records $paths[0..25000] -scriptblock $command -errorlog "c:\temp" -path "c:\temp"`
 
 Benchmarking results:
 _Time elapsed processing 25,000 items_
