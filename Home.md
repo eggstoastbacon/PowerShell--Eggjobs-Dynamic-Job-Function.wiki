@@ -34,7 +34,7 @@ ex:
 
 `createEggJob -jobs 5 -int_records $listitems -scriptblock $mycustomcommand -cache_dir "c:\temp" -replace "listitem"`
 
-**-path** _variable path to your data, useful if you already declared your data path earlier._
+**-path (string)** _variable path to your data, useful if you already declared your data path earlier._
 
 Example:
 
