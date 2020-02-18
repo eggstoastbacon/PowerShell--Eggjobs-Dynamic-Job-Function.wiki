@@ -6,7 +6,7 @@ The variable for a specific running job number is ( `$x` )
 
 **Params:**
 
-**-Jobs**  _(how many jobs to create)_
+**-jobs**  _(how many jobs to create)_
 
 **-int_records** _(numeric value) ex: (1..100)_
 
@@ -16,7 +16,7 @@ The variable for a specific running job number is ( `$x` )
 
 **-cache_dir** _specify a directory to save processed data. Useful for bringing back in a variable for further processing._
 
-**-replace** _replace a variable a string in your scriptblock_
+**-replace** _replace a variable or string in your scriptblock_
 
 ex: 
 
