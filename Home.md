@@ -20,7 +20,7 @@ The variable for a specific running job number is ( `$x` )
 
 ex: 
 
-`$mycustomcommand = '`
+`$mycustomcommand = {`
 
 `$items = get-childitem -path $path\$_`
 
@@ -30,7 +30,7 @@ ex:
 
 `$listitem | out-file $cachedir\results_$x.txt -append}`
 
-`'`
+}`
 
 `createEggJob -jobs 5 -int_records $listitems -scriptblock $mycustomcommand -cache_dir "c:\temp" -replace "listitem"`
 
@@ -110,7 +110,7 @@ Benchmarking script:
 
 `SizeMB = ([math]::round(($sum/1MB),2))`
 
-`}| export-csv c:\temp\dir_$x.csv -append }`
+`}| export-csv $path\dir_$x.csv -append }`
 
 
 `createEggJob -jobs $j -int_records $paths[0..25000] -scriptblock $command -errorlog "c:\temp" -path "c:\temp"`
